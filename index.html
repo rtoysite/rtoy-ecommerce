@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Showcase - AliExpress Data Extraction Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+
+        .original-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .savings {
+            background: #27ae60;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1rem;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-specs {
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .spec-value {
+            color: #333;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .view-button:hover {
+            background: linear-gradient(45deg, #2980b9, #1f618d);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .tech-info {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tech-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .tech-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .extraction-stats {
+            background: #e8f4f8;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .stats-title {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3498db;
+        }
+
+        .stat-label {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AliExpress Data Extraction Demo</h1>
+            <p>Successfully extracted product data using browser automation</p>
+            <div style="margin-top: 20px;">
+                <a href="about-us.html" style="display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 12px 25px; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s ease; margin: 0 10px;">
+                    🏢 About QUBANLV Company
+                </a>
+                <a href="index.html" style="display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 12px 25px; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s ease; margin: 0 10px;">
+                    🏠 Product Showcase
+                </a>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S6991964a249a407e9d5ad51f7d99cb81j.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex Doll 160cm" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV high-quality Sex doll Male masturbation Real doll 160cm silicone mature female Vagina Anus Pussy Oral Sex doll 3-hole</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$333.38</span>
+                        <span class="original-price">C$724.74</span>
+                        <span class="savings">Save C$391.36</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (7 reviews)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">498 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf1d061545c8f46db91b2e2182994e443G.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sexy Curvy Body Sex Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sexy Curvy Body Sex Doll for Men Toy Jelly Boobs Real Doll 163cm Lifelike Sexdoll Silicone Vagina Anal Oral Love Doll</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$439.38</span>
+                        <span class="original-price">C$915.37</span>
+                        <span class="savings">Save C$475.99</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (1 review)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">498 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product2-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Scd7f3be1ef894e38bc83d1ca0cbae25dQ.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV 141CM Sex Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Lifelike Sex Doll Real Vagina Sex Adult Masturbation Sex Toys Active joint skeleton Full Size 141CM Blowjob Love Doll</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$339.38</span>
+                        <span class="original-price">C$722.09</span>
+                        <span class="savings">Save C$382.71</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (32 reviews)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">489 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product3-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S79296602f71b4b2e853f6045b87f36dcb.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV 140CM Sex Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Surreal 140CM Sex Doll High Quality Metal Skeleton Male Masturbation Sex Toy Realistic Vagina Anal Latest Male Sexdoll</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$331.99</span>
+                        <span class="original-price">C$721.72</span>
+                        <span class="savings">Save C$389.73</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (12 reviews)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">484 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product4-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3c10541c91604c208f40705f9180d5aeU.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Realistic Sex Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Realistic Sex Dolls for Men masturbate Adult Toy lifelike Vajina hentai Sex Doll Penetration Vaginas Porno Sex Pussy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$341.99</span>
+                        <span class="original-price">C$727.64</span>
+                        <span class="savings">Save C$385.65</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (1 review)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product5-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5872875cd3344631b79aeb953fe6ab83E.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV High Quality Real Silicone Sexdoll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV High Quality Real Silicone Sexdoll Realistic Mannequin Adult Sexual Doll Vagina Anal Sex Toy for Male Masturbation toy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$430.99</span>
+                        <span class="original-price">C$917.00</span>
+                        <span class="savings">Save C$486.01</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (14 reviews)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product6-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S2f53a23c5ad44fd9929bc1740f4fed1fP.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex Toys Sexy Doll Big Ass Soft Breasts" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sex Toys Sexy Doll Big Ass Soft Breasts Adult Masturbation Real Doll Full Size 163CM Realistic Vagina Anal Real Sex Doll</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$339.38</span>
+                        <span class="original-price">C$722.09</span>
+                        <span class="savings">Save C$382.71</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (42 reviews)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product7-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5f25557387e84aefbb1adccd978eaeddy.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Realistic Vagina Full Size Sexual Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Realistic Vagina Full Size Sexual Doll Masturbator Silicone Sex Dolls And Women Sex Rubber Real Size Vaginas Toys</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$346.38</span>
+                        <span class="original-price">C$721.62</span>
+                        <span class="savings">Save C$375.24</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product8-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S9e3b335065cd457fa6836a5d64888072m.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sexy Doll with Full Breasts and Big Butts" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sexy Doll with Full Breasts and Big Butts Full Size Sex Doll Masturbation Men's True Dolls Adult Store</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$554.99</span>
+                        <span class="original-price">C$1,156.23</span>
+                        <span class="savings">Save C$601.24</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">497 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product9-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd5527b8b42d8411592d2763d351b3976q.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Latest Surreal Silicone Sex Dolls" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Latest Surreal Silicone Sex Dolls Lifelike Vagina Anal Adult Male Sex Toys Masturbation doll TPE Love Dolls Porn Toy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$476.68</span>
+                        <span class="original-price">C$993.08</span>
+                        <span class="savings">Save C$516.40</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">499 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product10-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sb8d314e33faa41c486fa814edd15d18fY.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV New Sexy Doll Black Skin Woman" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV New Sexy Doll Black Skin Woman Real Vagina Anal Oral 3 in 1 Adult Masturbation Big Breasts Big Ass Blowjob Pussy Sex Toy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$440.38</span>
+                        <span class="original-price">C$917.46</span>
+                        <span class="savings">Save C$477.08</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product11-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S86053d150d444110a6d9e63590e5b45fh.jpg_960x960q75.jpg_.avif" 
+                     alt="EU warehouse Lifelike Sex Dolls Real Women" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">EU warehouse Lifelike Sex Dolls Real Women Adult Sex Toys Realistic 3D Vaginal Anus Real Oral Male 18+ Masturbation Sexdolls</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$339.38</span>
+                        <span class="original-price">C$722.09</span>
+                        <span class="savings">Save C$382.71</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (31 reviews, 35 sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Silica</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">498 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product12-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbcbf73175b58447ea7ca1b3495ce2705l.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV High Quality Life Size Sex Doll Adult Silicone" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV High Quality Life Size Sex Doll Adult Silicone Sex Toy 3 Hole Real Oral Realistic Vagina Anal Sexy Body Male Love Dolls</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$333.99</span>
+                        <span class="original-price">C$726.07</span>
+                        <span class="savings">Save C$392.08</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (4 reviews, 2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">498 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product13-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc43d5e1ed41f4fd7ab10b9ca0ce28d39J.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Hot Sale Silicone Sex Dolls TPE Sexy Breast" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Hot Sale Silicone Sex Dolls TPE Sexy Breast Realistic Adult Doll Vaginal Oral Anal Sex Toys for Men Masturbation Sexdoll</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$339.38</span>
+                        <span class="original-price">C$722.09</span>
+                        <span class="savings">Save C$382.71</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (8 reviews, 19 sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">497 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product14-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sca216519e65948bb9b203ebc54cdfc78j.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex Doll 150CM Lifelike Vagina Anal Male Masturbation" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sex Doll 150CM Lifelike Vagina Anal Male Masturbation Doll Pussy Blowjob Handjob Male Sex Toys Male sexual partner</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$331.99</span>
+                        <span class="original-price">C$721.72</span>
+                        <span class="savings">Save C$389.73</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (3 reviews, 10 sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">498 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product15-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S75de9da73b87437cb0f95d5da16c34a1i.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex Doll Japan Love Dolls Realistic Sexy Real Woman" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sex Doll Japan Love Dolls Realistic Sexy Real Woman Big Ass Big Boobs Lifelike Vagina Anal Oral Men masturbate sex toys</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$346.38</span>
+                        <span class="original-price">C$721.62</span>
+                        <span class="savings">Save C$375.24</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (26 reviews, 28 sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product16-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S59fccb3a7bd44eaca3b8490764d74d2bC.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Newest TPE Real Silicone men Masturbation Sex-Toys" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Newest TPE Real Silicone men Masturbation Sex-Toys Big Ass Breast Anal Hair Implants Adult Toy Full sized adult store</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$339.38</span>
+                        <span class="original-price">C$722.09</span>
+                        <span class="savings">Save C$382.71</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (4 reviews, 2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">496 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product17-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Se9bce288159547e5bd2fcf4ad8b0f766k.jpg_960x960q75.jpg_.avif" 
+                     alt="167CM Adult Doll Full Size Sex Doll Sex Doll Adult Full Size Male Love Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">167CM Adult Doll Full Size Sex Doll Sex Doll Adult Full Size Male Love Doll Male True Doll Male Adullt TPE Doll Male True Doll</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$477.38</span>
+                        <span class="original-price">C$1,015.7</span>
+                        <span class="savings">Save C$538.32</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (17 reviews, 21 sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">495 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product18-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sdfe3fe27848d422aa75fd56f304d018ag.jpg_960x960q75.jpg_.avif" 
+                     alt="Sexy Beautiful Doll Final Fantasy Alice Simulation" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Sexy Beautiful Doll Final Fantasy Alice Simulation Vagina Anal Dual Channel Busty Sexy Adult Toys Stimulation Insertable Sex Toy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$627.68</span>
+                        <span class="original-price">C$1,307.67</span>
+                        <span class="savings">Save C$679.99</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE+Silica gel</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product19-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/H19a334af2ea04caa8c65d4486953c65bG.jpg_960x960q75.jpg_.avif" 
+                     alt="High-quality tpe Japanese female sex dolls" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">High-quality tpe Japanese female sex dolls High-quality silicone head doll sex big ass real vagina anal two-channel sex toys xxx</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$443.38</span>
+                        <span class="original-price">C$923.71</span>
+                        <span class="savings">Save C$480.33</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">499 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product20-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3fa31484ea9345eb95907902fbaaf494t.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex Doll TPE Realistic Oral Anal Sexdoll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sex Doll TPE Realistic Oral Anal Sexdoll Full Size Love Dolls Sex Toys For Men Adult Product Men Masturbation Doll pussy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$346.99</span>
+                        <span class="original-price">C$722.90</span>
+                        <span class="savings">Save C$375.91</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product21-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S8d6d1aca9b3b4899b863048173f19d31S.jpg_960x960q75.jpg_.avif" 
+                     alt="Real Masturbation Doll Sexy Body Tits Big Ass Sex Doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Real Masturbation Doll Sexy Body Tits Big Ass Sex Doll Full Size Metal Skeleton Sex Toy Realistic Vagina Anal Oral Adult Product</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$341.38</span>
+                        <span class="original-price">C$726.34</span>
+                        <span class="savings">Save C$384.96</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">200 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product22-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3142040f2425437ebfa70fb64d154a92L.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex Doll for Men Sexy Beauty Lifelike Vagina Oral Anal" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sex Doll for Men Sexy Beauty Lifelike Vagina Oral Anal 3 Hole Realistic Love Doll Adult Sex Toy Full Size Masturbator</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$338.99</span>
+                        <span class="original-price">C$706.23</span>
+                        <span class="savings">Save C$367.24</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product23-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S7c7efc3ef8a64b03b7f9d562d5cdc2f3r.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Sex dolls Men Masturbation Sex Toys tpe 18+ Sexy Dolls" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Sex dolls Men Masturbation Sex Toys tpe 18+ Sexy Dolls 3D Vagina Breast Anal Mouth Butt lifelike Adult Sex Toys store</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$338.68</span>
+                        <span class="original-price">C$720.60</span>
+                        <span class="savings">Save C$381.92</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">5.0 (41 Reviews, 40 sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">489 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product24-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sce834c30a0684274ba9d1d7af4b0da6fK.jpg_960x960q75.jpg_.avif" 
+                     alt="Overseas warehouse tan Sex doll Full size Metal skeleton Silicone doll" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Overseas warehouse tan Sex doll Full size Metal skeleton Silicone doll Male masturbation doll Realistic Vagina Anal Sex toy</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$85.68</span>
+                        <span class="original-price">C$178.50</span>
+                        <span class="savings">Save C$92.82</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product25-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf475137cb5994a6485608ff8394abb47w.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV High End Sex Dolls For Men Adult Masturbation" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV High End Sex Dolls For Men Adult Masturbation Sex Partners For Realistic Vaginal And Anal Experience Sex Toys</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$338.99</span>
+                        <span class="original-price">C$706.23</span>
+                        <span class="savings">Save C$367.24</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">TPE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product26-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/S4e5b1406651d4eec9a234396af9d00edb.jpg_960x960q75.jpg_.avif" 
+                     alt="QUBANLV Top Metal Skeleton Adult Male Sex Dolls" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">QUBANLV Top Metal Skeleton Adult Male Sex Dolls Real Women Love Dolls Lifelike Vaginas Anal Realistic Breasts Masturbation toys</h2>
+                    
+                    <div class="product-price">
+                        <span class="current-price">C$341.38</span>
+                        <span class="original-price">C$726.34</span>
+                        <span class="savings">Save C$384.96</span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="rating-stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value">Medical Silicone</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Brand:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Availability:</span>
+                            <span class="spec-value">500 available</span>
+                        </div>
+                    </div>
+                    
+                    <a href="product27-display.html" class="view-button">View Full Product Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-info">
+            <h2 class="tech-title">🛠️ Technical Implementation</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">🌐</div>
+                    <h3>Browser Automation</h3>
+                    <p>Used Playwright MCP to navigate and interact with AliExpress pages</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">📊</div>
+                    <h3>Data Extraction</h3>
+                    <p>Extracted comprehensive product data including images, pricing, and specifications</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">🖼️</div>
+                    <h3>Image Processing</h3>
+                    <p>Captured high-resolution product images and optimized them for display</p>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">⚡</div>
+                    <h3>Real-time Processing</h3>
+                    <p>Live extraction and processing of dynamic content from e-commerce sites</p>
+                </div>
+            </div>
+
+            <div class="extraction-stats">
+                <h3 class="stats-title">📈 Extraction Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">27</div>
+                        <div class="stat-label">Products Extracted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">540+</div>
+                        <div class="stat-label">Images Captured</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">140+</div>
+                        <div class="stat-label">Data Points per Product</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

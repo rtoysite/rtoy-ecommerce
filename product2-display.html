@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUBANLV Sexy Curvy Body Sex Doll - Product Display</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .product-header {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .product-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .current-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+
+        .savings {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .product-images {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+
+        .product-details {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .specifications {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .spec-value {
+            color: #7f8c8d;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .seller-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .seller-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .rating-stars {
+            color: #f39c12;
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            color: #7f8c8d;
+        }
+
+        .shipping-info {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .shipping-title {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+
+        .shipping-details {
+            color: #2c3e50;
+        }
+
+        .description-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .description-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #2c3e50;
+            white-space: pre-line;
+        }
+
+        .reviews-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-item {
+            border-bottom: 1px solid #ecf0f1;
+            padding: 20px 0;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .review-rating {
+            color: #f39c12;
+        }
+
+        .review-text {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .related-products {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .related-item {
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #ecf0f1;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .related-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .related-title {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .related-price {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .availability {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin-bottom: 20px;
+        }
+
+        .availability-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specifications {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .product-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="product-header">
+            <h1 class="product-title">QUBANLV Sexy Curvy Body Sex Doll for Men Toy Jelly Boobs Real Doll 163cm Lifelike Sexdoll Silicone Vagina Anal Oral Love Doll</h1>
+            <p class="product-subtitle">Premium Quality Adult Sex Doll with Realistic Features</p>
+            
+            <div class="price-section">
+                <div class="current-price">C$439.38</div>
+                <div class="original-price">C$915.37</div>
+                <div class="savings">Save C$475.99</div>
+            </div>
+
+            <div class="availability">
+                <div class="availability-title">✅ In Stock</div>
+                <div>498 available units</div>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf1d061545c8f46db91b2e2182994e443G.jpg_960x960q75.jpg_.avif" alt="QUBANLV Sex Doll" class="main-image">
+                <div class="image-gallery">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sdaa74d342c5140ee86651db7f9f6c0f2e.jpg_220x220q75.jpg_.avif" alt="Gallery Image 1" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S63c5a1e64ff94272ac3512c4575629cf2.jpg_220x220q75.jpg_.avif" alt="Gallery Image 2" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S56ca05e52c904604a297e08e79c8bc420.jpg_220x220q75.jpg_.avif" alt="Gallery Image 3" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S486a41d36ce1434585a148057b889c95K.jpg_220x220q75.jpg_.avif" alt="Gallery Image 4" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S9b04bf5d13014e648a98b3a64faaf011F.jpg_220x220q75.jpg_.avif" alt="Gallery Image 5" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S73e300d98d2b465dbf94623c609a3554F.jpg" alt="Gallery Image 6" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S29d2bea7c16043289418d658d3af2639g.jpg" alt="Gallery Image 7" class="gallery-image">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S0e3ab97463e44745a8f3e63c502356e04.jpg" alt="Gallery Image 8" class="gallery-image">
+                </div>
+            </div>
+
+            <div class="product-details">
+                <div class="detail-section">
+                    <h3 class="detail-title">Product Specifications</h3>
+                    <div class="specifications">
+                        <div class="spec-item">
+                            <span class="spec-label">Brand Name:</span>
+                            <span class="spec-value">QUBANLV</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Origin:</span>
+                            <span class="spec-value">Mainland China</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Item Type:</span>
+                            <span class="spec-value">Sex Dolls</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Number of Pieces:</span>
+                            <span class="spec-value">One Unit</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Skeleton Type:</span>
+                            <span class="spec-value">Able to move</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Feature:</span>
+                            <span class="spec-value">Custom made</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Chemical:</span>
+                            <span class="spec-value">None</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Available Sizes:</span>
+                            <span class="spec-value">150CM, 163CM, 140CM, 157CM, 168CM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">Key Features</h3>
+                    <ul class="features-list">
+                        <li>Medical TPE material - soft to touch and feeling nearly as real</li>
+                        <li>All sex dolls come with 3 holes (anus, vaginal, mouth) for ultimate pleasure</li>
+                        <li>Privacy Guaranteed - discreet packaging for confident shopping</li>
+                        <li>Neutral packing - welcome distributors</li>
+                        <li>Metal skeleton for realistic movement</li>
+                        <li>Lifelike silicone construction</li>
+                        <li>Customizable options available</li>
+                        <li>Professional production with quality assurance</li>
+                    </ul>
+                </div>
+
+                <div class="seller-info">
+                    <div class="seller-name">QUBANLV Official Store</div>
+                    <div class="seller-rating">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-text">4.9 (2,000+ sold)</span>
+                    </div>
+                    <div>99.8% Positive Feedback | 12.9K Followers</div>
+                </div>
+
+                <div class="shipping-info">
+                    <div class="shipping-title">🚚 Shipping Information</div>
+                    <div class="shipping-details">
+                        <strong>Ship to:</strong> Canada<br>
+                        <strong>Shipping Cost:</strong> C$69.07<br>
+                        <strong>Delivery:</strong> Oct 07 - 15, item ships within 10 days<br>
+                        <strong>Service:</strong> Fast delivery with C$1.00 coupon if delayed
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="description-section">
+            <h3 class="detail-title">Product Description</h3>
+            <div class="description-text">
+Bonjour! Bienvenue dans notre magasin!
+Nous avons nos propres entrepôts à l'étranger partout dans le monde.
+Votre vie privée est notre principale préoccupation. Tous les colis sont expédiés confidentiellement
+Ne vous inquiétez pas!
+Suivez le magasin pour recevoir un code de réduction!
+
+About Logistics
+Attention:
+European orders can be shipped from overseas warehouses, there is no additional VAT tax,
+Please rest assured to place the order, we have paid all! ! !
+
+Transportation time
+1. Shipment from European warehouse: arrive in about 5-10 days
+2. Ship from US warehouse: arrive in about 5-15 days
+3. Ship from Australia warehouse: arrive in about 5-15 days
+4. Ship from Canada warehouse: arrive in about 5-15 days
+
+Product Size
+Tips: Size for manual measurement, there may be several centimeters error, belongs to the normal phenomenon.
+
+Package List
+Tips: The clothes on the photo won't be sent, which are only used to assist the shooting effect.
+Package includes: 1 doll, (random: 1 wig, 1 sexy lingerie, 1 pair of eyes), vaginal douche, wig comb, nursing gloves. (If you need pictures, please consult customer service!)
+
+About Product
+1: Medical TPE, soft to touch and feeling nearly as real.
+2: All sex dolls come with 3 holes (anus, vaginal, mouth) for your ultimate sex pleasure.
+3: Privacy Guaranteed, your privacy is of the utmost importance and with our discreet packaging you can shop in confidence.
+4: All of our products are neutral packing, welcome distributors to contact us.
+
+Factory Photos
+With over 100 options and even custom dolls, we've got a variety of features to offer (if you don't mind spending more ^-^)!
+
+Exhibition Hall Display - Developing various perfection and body shapes
+Workshop photos - Professional production, quality assurance
+Overseas warehouse - Delivery within 7-8 days
+Professional qualifications - reliable strength
+
+Feedback
+Your satisfaction and positive feedback is very important to us, please leave positive feedback and 5 stars if you are satisfied with our items and services. If you have any problems with our items or service, just feel free to contact us firstly before you left any neutral or negative feedback, communication is more efficiently than opening a dispute.
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <h3 class="detail-title">Customer Reviews</h3>
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="reviewer-name">AliExpress Shopper</span>
+                    <span class="review-rating">★★★★★ 5.0</span>
+                </div>
+                <div class="review-text">Color: 150CM Ships From: CHINA | 30 Jun 2025</div>
+            </div>
+            <div style="text-align: center; margin-top: 20px; color: #7f8c8d;">
+                <strong>Overall Rating:</strong> 5.0/5.0 (1 review) | All from verified purchases
+            </div>
+        </div>
+
+        <div class="related-products">
+            <h3 class="detail-title">More to Love - Related Products</h3>
+            <div class="related-grid">
+                <div class="related-item">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sea253f0d725b40c9aaf6ea44ba54b546C.jpg_480x480q75.jpg_.avif" alt="EU warehouse 22kg Silicone doll" class="related-image">
+                    <div class="related-title">EU warehouse 22kg Silicone doll Adult Sex doll Full-size Masturbation doll</div>
+                    <div class="related-price">C$76.68</div>
+                </div>
+                <div class="related-item">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S38811b3384c84953b5c09489ef1682465.jpg_480x480q75.jpg_.avif" alt="QUBANLV TPE 168CM Sex Doll" class="related-image">
+                    <div class="related-title">QUBANLV TPE 168CM Sex Doll 18+ Lifelike Sexy Buttocks Men Masturbation</div>
+                    <div class="related-price">C$87.38</div>
+                </div>
+                <div class="related-item">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S46db6fdd9c8749e8a26ecac1e1e85d1ft.jpg_480x480q75.jpg_.avif" alt="QUBANLV Super Pretty Sex Dolls" class="related-image">
+                    <div class="related-title">QUBANLV Super Pretty Sex Dolls Lifelike Women Body Realistic Vagina</div>
+                    <div class="related-price">C$346.38</div>
+                </div>
+                <div class="related-item">
+                    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3d20dcbf3d144c6b9fcd5c9625acfb88y.jpg_480x480q75.jpg_.avif" alt="QUBANLV 140cm Full Size Sex Doll" class="related-image">
+                    <div class="related-title">QUBANLV 140cm Full Size Sex Doll Blowjob Real Doll Male Masturbation</div>
+                    <div class="related-price">C$68.38</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Order?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Get this premium quality sex doll with discreet shipping and excellent customer service.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Buy Now - C$439.38</a>
+                <a href="#" class="btn btn-secondary">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Image gallery functionality
+        const mainImage = document.querySelector('.main-image');
+        const galleryImages = document.querySelectorAll('.gallery-image');
+        
+        galleryImages.forEach(img => {
+            img.addEventListener('click', () => {
+                mainImage.src = img.src.replace('_220x220q75.jpg_.avif', '_960x960q75.jpg_.avif');
+            });
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
